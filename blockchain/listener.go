@@ -2,9 +2,7 @@ package blockchain
 
 import (
 	"authserver/logger"
-	"authserver/object"
 	"context"
-	"encoding/json"
 	"fmt"
 )
 
@@ -36,12 +34,7 @@ func StartChaincodeEventListening(ctx context.Context) error {
 			switch event.EventName {
 			case "CreateOrUpdateParameter":
 				logger.Log.Infof("--> Chaincode event received: %s\n", event.EventName)
-				var parameter object.Parameter
-				if err := json.Unmarshal(event.Payload, &parameter); err != nil {
-					logger.Log.WithError(err).Error("Failed to unmarshal result for CreateOrUpdateParameter event")
-					// Log the error and continue to the next event
-					continue
-				}
+				
 
 
 			default:

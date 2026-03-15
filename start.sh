@@ -1,5 +1,8 @@
 #!/bin/bash
 
+rm -rf config || { echo "清理旧配置目录失败"; exit 1; }
+mkdir -p config || { echo "创建配置目录失败"; exit 1; }
+
 REMOTE_USER="neo"
 REMOTE_HOST="192.168.126.131"
 REMOTE_TEMP_DIR="/tmp/blockchain-config"

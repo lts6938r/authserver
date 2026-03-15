@@ -1,4 +1,4 @@
-package object
+package model
 
 import "time"
 
@@ -14,4 +14,11 @@ type Parameter struct {
 type Challenge struct {
 	Challenge string
 	ExpiresAt time.Time
+}
+
+type DeviceInfo struct {
+	PublicKey   string `json:"public_key"`
+	DeviceID    string `json:"device_id"`
+	DeviceStatus string `json:"device_status"`
+	RegisterTime int64 `json:"register_time"`
 }

@@ -4,7 +4,7 @@ import (
 	"authserver/logger"
 	"crypto/rand"
 	"encoding/hex"
-	"fmt" 
+	"fmt"
 
 	"github.com/google/uuid"
 )
@@ -25,21 +25,6 @@ func GenerateNonce(length int) (string, error) {
 	return hex.EncodeToString(nonceBytes), nil
 }
 
-func GenerateSalt(length int) (string, error) {
-	if length <= 0 {
-		logger.Log.Error("Salt length must be positive")
-		return "", fmt.Errorf("salt length must be positive")
-	}
-
-	saltBytes := make([]byte, length)
-	_, err := rand.Read(saltBytes)
-	if err != nil {
-		logger.Log.WithError(err).Error("Failed to generate salt")
-		return "", fmt.Errorf("failed to generate salt: %w", err)
-	}
-
-	return hex.EncodeToString(saltBytes), nil
-}
 
 func GenerateUUIDv4() (string, error) {
 	// uuid.New() 默认生成一个 UUID v4 (随机数生成)
